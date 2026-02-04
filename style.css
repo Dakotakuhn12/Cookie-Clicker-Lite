@@ -1,0 +1,19 @@
+.header {
+  background-color: #333333;
+  text-align: center;
+}
+
+.main_header {
+  color: #ffeb2a;
+  font-size: 5rem;
+}
+
+.score_heading {
+  color: white;
+  font-size: 67px;
+}
+
+.score {
+  color: white;
+  font-size: 67px;
+}

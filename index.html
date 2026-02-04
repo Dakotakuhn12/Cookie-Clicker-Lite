@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header">
+        <div>
+          <h1 class="main_header">Cookie Clicker Lite</h1>
+        </div>
+        <div><img class="cookie_img" src="imgs/cookie.png" alt="" /></div>
+        <div class="score_div">
+          <h2 class="score_heading">Score:</h2>
+          <p class="score" id="score">0</p>
+        </div>
+        <div class="reset_button_div">
+          <button class="reset_button">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <script>
+      window.addEventListener("load", function () {
+        const cookies = getCookieValues();
+        if (cookies.score) {
+          score = parseInt(cookies.score, 10);
+          score_container.innerText = score;
+        }
+      });
+      const cookie = document.querySelector(".cookie_img");
+      const score_container = document.getElementById("score");
+      let score = 0;
+      cookie.addEventListener("click", function () {
+        score += 1;
+        document.querySelector(".score").innerHTML = score;
+
+        setCookie(score);
+      });
+
+      function setCookie(score) {
+        let expires = new Date();
+        expires.setDate(expires.getDate() + 365);
+        document.cookie = `score=${score}; expires=${expires.toUTCString()}`;
+        score_container.innerText = score;
+      }
+      function getCookieValues() {
+        let keyValues = document.cookie.split(";");
+        let brokenUp = {};
+        for (item of keyValues) {
+          let parts = item.split("=");
+          brokenUp[parts[0].trim()] = parts[1];
+        }
+        return brokenUp;
+      }
+
+      function deleteCookie(name) {
+        document.cookie = `${name}=; expires=Monday, 18 July 2008 00:00:00`;
+      }
+
+      const reset_button = document.querySelector(".reset_button");
+
+      reset_button.addEventListener("click", function () {
+        score = 0;
+        document.querySelector(".score").innerHTML = score;
+
+        deleteCookie("score");
+      });
+    </script>
+  </body>
+</html>
